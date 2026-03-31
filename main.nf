@@ -16,6 +16,7 @@
 */
 
 include { LONGRAREDISEASE  } from './workflows/longraredisease'
+include { ALIGN_ONLY      }  from './workflows/align_only'
 include { PIPELINE_INITIALISATION } from './subworkflows/local/utils_nfcore_longraredisease_pipeline'
 include { PIPELINE_COMPLETION     } from './subworkflows/local/utils_nfcore_longraredisease_pipeline'
 
@@ -62,6 +63,25 @@ workflow {
     )
 }
 
+workflow align_only {
+
+    main:
+
+    PIPELINE_INITIALISATION (
+        params.version,
+        params.validate_params,
+        params.monochrome_logs,
+        args,
+        params.outdir,
+        params.input,
+        params.help,
+        params.help_full,
+        params.show_hidden
+    )
+
+    
+    ALIGN_ONLY()
+}
 /*
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
     THE END

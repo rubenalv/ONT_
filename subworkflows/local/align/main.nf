@@ -1,8 +1,10 @@
 // Alignment with MINIMAP2 or WINNOWMAP
 include { MINIMAP2_INDEX  } from '../../../modules/nf-core/minimap2/index/main'
 include { MINIMAP2_ALIGN } from '../../../modules/nf-core/minimap2/align/main'
+include { PARABRICKS_MINIMAP2 } from '../../../modules/nf-core/parabricks/minimap2/main'
 include { WINNOWMAP_ALIGN } from '../../../modules/local/winnowmap/main'
 include { SAMTOOLS_VIEW  } from '../../../modules/nf-core/samtools/view/main.nf'
+
 workflow ALIGN {
 
     take:
@@ -27,6 +29,20 @@ workflow ALIGN {
         ch_sorted_bam = WINNOWMAP_ALIGN.out.bam
         ch_sorted_bai = WINNOWMAP_ALIGN.out.index
         ch_versions = ch_versions.mix(WINNOWMAP_ALIGN.out.versions)
+
+    } else if (params.use_parabricks) {
+        // PARABRICKS alignment
+        PARABRICKS_MINIMAP2(
+            ch_fastq,
+            ch_fasta,
+            ch_fastq.map { meta, reads -> [meta, []] },  // empty intervals
+            ch_fastq.map { meta, reads -> [meta, []] },  // empty known_sites
+            'bam'
+        )
+
+        ch_sorted_bam = PARABRICKS_MINIMAP2.out.bam
+        ch_sorted_bai = PARABRICKS_MINIMAP2.out.bai
+        ch_versions = ch_versions.mix(PARABRICKS_MINIMAP2.out.versions_parabricks)
 
     } else {
         // MINIMAP2 alignment (default)

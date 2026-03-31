@@ -62,9 +62,15 @@
                     "description": "Minimap2 model for alignment.",
                     "fa_icon": "fas fa-brain"
                 },
+                "use_parabricks": {
+                    "type": "boolean",
+                    "description": "Use NVIDIA Parabricks for alignment and variant calling (where possible) instead of CPU-based tools.",
+                    "default": false,
+                    "fa_icon": "fas fa-brain"
+                },
                 "use_winnowmap": {
                     "type": "boolean",
-                    "description": "Use Winnowmap for alignment instead of Minimap2",
+                    "description": "Use Winnowmap for alignment instead of Minimap2.",
                     "default": false,
                     "fa_icon": "fas fa-toggle-on"
                 },
