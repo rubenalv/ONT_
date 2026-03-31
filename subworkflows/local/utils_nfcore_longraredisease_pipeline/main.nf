@@ -148,10 +148,16 @@ workflow PIPELINE_INITIALISATION {
 
     //
     // Custom validation for pipeline parameters
+    // Run immediately before expensive operations to fail fast
     //
     validateInputParameters(parameterStatus, workflowDependencies, fileDependencies)
     validateWorkflowCompatibility()
+    validateSVCallingParameters()
+    validateGPURequirements()
 
+    //
+    // Load and parse samplesheet (expensive operation)
+    //
     def samplesheet_data = samplesheetToList(params.input, "${projectDir}/assets/schema_input.json")
 
     ch_samplesheet = Channel.fromList(samplesheet_data)
@@ -184,10 +190,6 @@ workflow PIPELINE_INITIALISATION {
                 error "Unexpected row type: ${row.getClass()}"
             }
         }
-
-    validateWorkflowCompatibility()
-    validateSVCallingParameters()
-    validateGPURequirements()
 
     emit:
     samplesheet = ch_samplesheet
