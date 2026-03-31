@@ -187,6 +187,7 @@ workflow PIPELINE_INITIALISATION {
 
     validateWorkflowCompatibility()
     validateSVCallingParameters()
+    validateGPURequirements()
 
     emit:
     samplesheet = ch_samplesheet
@@ -474,8 +475,24 @@ def validateSVCallingParameters() {
     if (params.sv && !params.sniffles_tandem_file) {
         error "ERROR: SV calling requires tandem repeat file. Please provide --sniffles_tandem_file parameter."
     }
+}
 
-
+def validateGPURequirements() {
+    // Validate GPU requirements for tools that require GPU acceleration
+    if (params.use_parabricks && !workflow.profile.contains('gpu')) {
+        error(
+            "ERROR: --use_parabricks requires the 'gpu' profile to be specified.\n" +
+            "Parabricks is a GPU-accelerated alignment tool and cannot run on CPU.\n" +
+            "\n" +
+            "Please add the 'gpu' profile to your command:\n" +
+            "  nextflow run main.nf -profile <runtime>,gpu --use_parabricks\n" +
+            "\n" +
+            "Examples:\n" +
+            "  nextflow run main.nf -profile docker,gpu --use_parabricks\n" +
+            "  nextflow run main.nf -profile test,apptainer,gpu --use_parabricks\n" +
+            "  nextflow run main.nf -profile singularity,gpu --use_parabricks"
+        )
+    }
 }
 
 def findKeysForValue(def valueToFind, Map map) {
