@@ -231,6 +231,7 @@ mother,mother.bam,mother.bam.bai,family1,0,0,2,unaffected,
 | ----------------------- | ------------------------- | ------------------------------- |
 | `--sequencing_platform` | Sequencing platform       | `ont`, `pacbio`                 |
 | `--preset`              | Minimap2 alignment preset | `map-ont`, `map-hifi`, `map-pb` |
+| `--use_parabricks`      | parabricks_minimap2 (GPU) | `true`, `false (default)`       |
 | `--snv_caller`          | SNV caller choice         | `clair3`, `deepvariant`         |
 
 ---
